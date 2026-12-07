@@ -70,4 +70,6 @@ def test_update_rejects_missing_community(monkeypatch):
     monkeypatch.setattr(components_module.db.session, "query", Mock(return_value=community_query))
 
     with pytest.raises(BadRequest):
-        component.update(SimpleNamespace(), data=_doi_settings_data(), record=SimpleNamespace())
+        component.update(
+            SimpleNamespace(), data=_doi_settings_data(), record=SimpleNamespace(community_slug="test-community")
+        )
