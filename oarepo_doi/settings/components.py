@@ -81,7 +81,8 @@ class DoiSettingsComponent(ServiceComponent):
             record.username = data["username"]
             record.password = data["password"]
             record.community_slug = data["community_slug"]
-            try:
-                db.session.query(CommunityMetadata).filter_by(slug=data["community_slug"]).one()
-            except NoResultFound:
-                abort(400, description=_("Community not found"))
+            if data["community_slug"] != "*":
+                try:
+                    db.session.query(CommunityMetadata).filter_by(slug=data["community_slug"]).one()
+                except NoResultFound:
+                    abort(400, description=_("Community not found"))
