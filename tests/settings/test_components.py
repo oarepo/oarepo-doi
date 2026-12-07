@@ -79,9 +79,7 @@ def test_default():
     """Default DOI settings can be updated."""
     record = SimpleNamespace(community_slug="*")
 
-    DoiSettingsComponent(SimpleNamespace()).update(
-        SimpleNamespace(), data=_doi_settings_data("*"), record=record
-    )
+    DoiSettingsComponent(SimpleNamespace()).update(SimpleNamespace(), data=_doi_settings_data("*"), record=record)
 
     assert record.community_slug == "*"
     assert record.prefix == "10.12345"
