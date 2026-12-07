@@ -73,3 +73,27 @@ def test_update_rejects_missing_community(monkeypatch):
         component.update(
             SimpleNamespace(), data=_doi_settings_data(), record=SimpleNamespace(community_slug="test-community")
         )
+
+
+def test_default():
+    """Default DOI settings can be updated."""
+    record = SimpleNamespace(community_slug="*")
+
+    DoiSettingsComponent(SimpleNamespace()).update(
+        SimpleNamespace(), data=_doi_settings_data("*"), record=record
+    )
+
+    assert record.community_slug == "*"
+    assert record.prefix == "10.12345"
+
+
+def test_slug_change():
+    """Community slug cannot be changed."""
+    record = SimpleNamespace(community_slug="first-community")
+
+    with pytest.raises(BadRequest):
+        DoiSettingsComponent(SimpleNamespace()).update(
+            SimpleNamespace(), data=_doi_settings_data("second-community"), record=record
+        )
+
+    assert record.community_slug == "first-community"
