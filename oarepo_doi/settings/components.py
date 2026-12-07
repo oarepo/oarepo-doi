@@ -77,6 +77,8 @@ class DoiSettingsComponent(ServiceComponent):
         """Update record fields."""
         __, __ = identity, kwargs
         if record is not None and data is not None:
+            if data["community_slug"] != record.community_slug:
+                abort(400, description=_("The community cannot be changed after creation."))
             record.prefix = data["prefix"]
             record.username = data["username"]
             record.password = data["password"]
