@@ -22,7 +22,11 @@ if TYPE_CHECKING:
 
 
 class CommunityDoiSettingsAggregate(BaseAggregate):
-    """An aggregate of information about a community doi settings."""
+    """An aggregate of information about a community doi settings.
+
+    A record represents one saved DOI configuration for a community.
+    It contains the community slug and its DataCite prefix, username, and password.
+    """
 
     model_cls = CommunityDoiSettingsAggregateModel  # ty: ignore[invalid-assignment]
 
