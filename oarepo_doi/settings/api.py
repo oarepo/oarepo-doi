@@ -61,12 +61,12 @@ class CommunityDoiSettingsAggregate(BaseAggregate):
 
     @classmethod
     @override
-    def get_record(cls, id_: UUID | str, with_deleted: bool = False) -> Record:  # ty: ignore[incompatible-method-override]
+    def get_record(cls, id_: UUID | str, with_deleted: bool = False) -> Record | None:  # ty: ignore[incompatible-method-override]
         """Get the user via the specified ID."""
         with db.session.no_autoflush:
             settings = CommunityDoiSettings.query.get(id_)
-            if settings is not None:
-                settings.password = ""
+            if settings is None:
+                return None
 
             return cls.from_model(settings)
 
