@@ -15,6 +15,8 @@ from oarepo_doi.settings.api import CommunityDoiSettingsAggregate
 def test_missing(monkeypatch):
     """Missing settings return None."""
     monkeypatch.setattr(api_module, "db", SimpleNamespace(session=SimpleNamespace(no_autoflush=nullcontext())))
-    monkeypatch.setattr(api_module, "CommunityDoiSettings", SimpleNamespace(query=SimpleNamespace(get=lambda id_: None)))
+    monkeypatch.setattr(
+        api_module, "CommunityDoiSettings", SimpleNamespace(query=SimpleNamespace(get=lambda id_: None))
+    )
 
     assert CommunityDoiSettingsAggregate.get_record("missing") is None
