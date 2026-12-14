@@ -105,11 +105,11 @@ class CommunityDoiSettingsServiceConfig(RecordServiceConfig, ConfiguratorMixin):
     index_dumper = None
 
     links_item: Any = {  # noqa: RUF012
-        "self": Link("{+api}/doi_settings/{id}"),
+        "self": CommunityDoiSettingsLink("{+api}/doi_settings/{id}"),
     }  # pyright: ignore[reportIncompatibleVariableOverride]
 
     links_search_item: dict[str, Link] = {  # noqa: RUF012
-        "self": Link("{+api}/doi_settings/{id}"),
+        "self": CommunityDoiSettingsLink("{+api}/doi_settings/{id}"),
     }  # pyright: ignore[reportIncompatibleVariableOverride]
 
     links_search = pagination_links("{+api}/doi_settings{?args*}")
