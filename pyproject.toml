@@ -11,7 +11,7 @@ license = "MIT"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "oarepo>=15.0.0b10.dev0,<16",
-    "oarepo-runtime>=9.0.0a,<10.0.0",
+    "oarepo-runtime>=9.0.0,<10.0.0",
 ]
 
 [tool.pytest.ini_options]
@@ -22,11 +22,11 @@ testpaths = [
 
 [project.optional-dependencies]
 dev = [
-    "ruff>=0.11.13",
+    "ruff>=0.17.8",
     "types-PyYAML",
 ]
 tests = [
-    "oarepo[tests]>=15.0.0b10.dev0,<16",
+    "pytest-oarepo>=8.0.1,<9.0.0",
 ]
 
 [project.entry-points."invenio_administration.views"]

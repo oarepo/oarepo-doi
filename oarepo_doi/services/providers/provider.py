@@ -16,8 +16,12 @@ from invenio_rdm_records.services.pids.providers.datacite import DataCitePIDProv
 from invenio_rdm_records.utils import ChainObject
 
 if TYPE_CHECKING:
+    from invenio_drafts_resources.records.api import Draft
     from invenio_pidstore.models import PersistentIdentifier
+    from invenio_rdm_records.records.api import RDMRecord
     from invenio_records_resources.records.api import Record
+
+    from .client import DataCiteRecordAwareClient
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -58,7 +62,9 @@ def _is_datacite_already_taken(error: Any) -> bool:
 class DataCiteRecordAwareProvider(DataCitePIDProvider):
     """DOI record aware provider."""
 
-    def generate_id(self, record: Record | dict[str, Any], **kwargs: Any) -> str:
+    client: DataCiteRecordAwareClient
+
+    def generate_id(self, record: Draft | Record, **kwargs: Any) -> str:
         """Generate a unique DOI."""
         # Delegate to client
         _ = kwargs
@@ -70,7 +76,7 @@ class DataCiteRecordAwareProvider(DataCitePIDProvider):
     def register(
         self,
         pid: PersistentIdentifier,
-        record: Record | dict[str, Any] | None = None,
+        record: dict[str, Any] | RDMRecord | ChainObject | None = None,
         **kwargs: Any,
     ) -> bool:
         """Register DOI or update DOI if already taken."""
@@ -84,7 +90,7 @@ class DataCiteRecordAwareProvider(DataCitePIDProvider):
             return False
 
         try:
-            doc = self.serializer.dump_obj(record)
+            doc = self.serializer.dump_obj(record)  # ty: ignore[invalid-argument-type]
             url = kwargs["url"]
             client.api.public_doi(metadata=doc, url=url, doi=pid.pid_value)  # pyright: ignore[reportOptionalMemberAccess]
             return True
@@ -98,7 +104,7 @@ class DataCiteRecordAwareProvider(DataCitePIDProvider):
     def update(
         self,
         pid: PersistentIdentifier,
-        record: Record | dict[str, Any] | None = None,
+        record: dict[str, Any] | RDMRecord | ChainObject,
         url: str | None = None,
         **kwargs: Any,
     ) -> Any:  # pyright: ignore[reportIncompatibleMethodOverride]
@@ -122,12 +128,12 @@ class DataCiteRecordAwareProvider(DataCitePIDProvider):
         pid: PersistentIdentifier,
         soft_delete: bool = False,
         **kwargs: Any,
-    ) -> bool:
+    ) -> bool | None:
         """Delete/unregister a registered DOI.
 
         If the PID has not been reserved then it's deleted only locally.
         Otherwise, also it's deleted also remotely.
-        :returns: `True` if is deleted successfully.
+        :returns: `True` if is deleted successfully, `None` if only soft-deleted.
         """
         return super().delete(pid, soft_delete=soft_delete, **kwargs)
 

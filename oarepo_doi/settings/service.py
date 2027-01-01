@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, override
 
 from invenio_db import db
 from invenio_records_resources.services import (
@@ -78,10 +78,11 @@ class CommunityDoiSettingsLink(Link):
     """Shortcut for writing record links."""
 
     @staticmethod
-    def vars(obj: RecordBase, _vars: dict) -> None:  # pyright: ignore[reportIncompatibleMethodOverride]
+    @override
+    def vars(obj: RecordBase, vars: dict[str, Any]) -> None:
         """Variables for the URI template."""
         # Some records don't have record.pid.pid_value yet (e.g. drafts)
-        _vars.update({"id": obj.id})
+        vars.update({"id": obj.id})
 
 
 class CommunityDoiSettingsServiceConfig(RecordServiceConfig, ConfiguratorMixin):
@@ -96,7 +97,7 @@ class CommunityDoiSettingsServiceConfig(RecordServiceConfig, ConfiguratorMixin):
 
     service_id = "community-doi"
     record_cls = CommunityDoiSettingsAggregate
-    schema = FromConfig(  # ty: ignore[invalid-assignment]
+    schema = FromConfig(
         "DOI_SETTINGS_SERVICE_SCHEMA",
         CommunityDoiSettingsSchema,
     )

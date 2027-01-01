@@ -28,7 +28,7 @@ class CommunityDoiSettingsAggregate(BaseAggregate):
     It contains the community slug and its DataCite prefix, username, and password.
     """
 
-    model_cls = CommunityDoiSettingsAggregateModel  # ty: ignore[invalid-assignment]
+    model_cls = CommunityDoiSettingsAggregateModel
 
     """The model class for the request."""
 
@@ -52,7 +52,7 @@ class CommunityDoiSettingsAggregate(BaseAggregate):
     index = IndexField("doi-settings-doi-settings-v1.0.0", search_alias="doi-settings")
 
     """Needed to emulate pid access."""
-    pid = AggregatePID("id")  # ty: ignore[invalid-assignment]
+    pid = AggregatePID("id")
 
     @classmethod
     @override
@@ -78,4 +78,4 @@ class CommunityDoiSettingsAggregate(BaseAggregate):
     def delete(self, force: bool = True) -> Any:
         """Delete the domain."""
         if self.model is not None:
-            db.session.delete(self.model.model_obj)  # ty: ignore[missing-attribute]
+            db.session.delete(self.model.model_obj)
