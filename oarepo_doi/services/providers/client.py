@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from contextvars import ContextVar
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, override
 
 from datacite import DataCiteRESTClient
 from invenio_db import db
@@ -20,6 +20,7 @@ from ..utils import community_slug_for_credentials
 if TYPE_CHECKING:
     from collections.abc import Generator
 
+    from invenio_drafts_resources.records.api import Draft
     from invenio_records_resources.records.api import Record
 
 _record_ctx: ContextVar[Any] = ContextVar("datacite_record", default=None)
@@ -52,13 +53,14 @@ class DataCiteRecordAwareClient(DataCiteClient):
         """Get record for the current execution context."""
         return _record_ctx.get()
 
-    def generate_doi(self, record: Record | dict[str, Any]) -> str:
+    @override
+    def generate_doi(self, record: Draft | Record, **kwargs: Any) -> str:
         """Generate a DOI."""
         doi_settings = self.get_doi_settings(record)
         if not doi_settings:
-            return str(super().generate_doi(record))
+            return str(super().generate_doi(record, **kwargs))
         prefix = doi_settings.prefix
-        doi_format = self.cfg("format", "{prefix}/{id}")
+        doi_format: Any = self.cfg("format", "{prefix}/{id}")
         if doi_format is None:
             doi_format = "{prefix}/{id}"
         if callable(doi_format):
